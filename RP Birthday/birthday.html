@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- ✏️ Change the page title here -->
+    <title>Happy Birthday, My Love 🎂</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ══════════════════════════════════════
+       DESIGN TOKENS — change colors here
+    ══════════════════════════════════════ */
+      :root {
+        --pink: #f9c6d0;
+        --lavender: #d9c6f2;
+        --blue: #c6dff9;
+        --cream: #fff8f0;
+        --deep-pink: #e8829a;
+        --deep-lav: #a480d4;
+        --text: #6b4f6b;
+        --shadow: rgba(180, 130, 180, 0.18);
+      }
+
+      /* ══════════════════════════════════════
+       RESET
+    ══════════════════════════════════════ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* ══════════════════════════════════════
+       BODY — bow‑tile background
+    ══════════════════════════════════════ */
+      body {
+        min-height: 100vh;
+        font-family: "Nunito", sans-serif;
+        color: var(--text);
+        background-color: var(--cream);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg opacity='0.22'%3E%3Cellipse cx='22' cy='30' rx='10' ry='6' fill='%23e8829a' transform='rotate(-20,22,30)'/%3E%3Cellipse cx='38' cy='30' rx='10' ry='6' fill='%23e8829a' transform='rotate(20,38,30)'/%3E%3Ccircle cx='30' cy='30' r='4' fill='%23d46a85'/%3E%3Cline x1='27' y1='33' x2='22' y2='40' stroke='%23e8829a' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='33' y1='33' x2='38' y2='40' stroke='%23e8829a' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 60px 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 16px 80px;
+      }
+
+      /* subtle floating dots */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          radial-gradient(circle, var(--pink) 2px, transparent 2px),
+          radial-gradient(circle, var(--lavender) 2px, transparent 2px),
+          radial-gradient(circle, var(--blue) 2px, transparent 2px);
+        background-size:
+          120px 120px,
+          90px 90px,
+          150px 150px;
+        background-position:
+          10px 10px,
+          55px 40px,
+          30px 80px;
+        opacity: 0.28;
+        z-index: -1;
+      }
+
+      /* ══════════════════════════════════════
+       HEADER
+    ══════════════════════════════════════ */
+      .header {
+        text-align: center;
+        margin-bottom: 32px;
+        animation: floatIn 0.9s ease both;
+      }
+      .header h1 {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(2.2rem, 6vw, 3.6rem);
+        background: linear-gradient(135deg, var(--deep-pink), var(--deep-lav));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1.2;
+      }
+      .header p {
+        font-size: 1rem;
+        color: var(--deep-lav);
+        margin-top: 6px;
+        font-weight: 300;
+        letter-spacing: 0.06em;
+      }
+
+      /* ══════════════════════════════════════
+       CARD
+    ══════════════════════════════════════ */
+      .card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        border-radius: 32px;
+        padding: 40px 36px 44px;
+        max-width: 520px;
+        width: 100%;
+        box-shadow:
+          0 8px 40px var(--shadow),
+          0 2px 8px rgba(232, 130, 154, 0.1);
+        border: 1.5px solid rgba(255, 255, 255, 0.9);
+        animation: floatIn 1s ease 0.15s both;
+      }
+
+      /* ══════════════════════════════════════
+       CHECKBOX HACK
+       ─────────────────────────────────────
+       KEY RULE: The 3 <input> checkboxes live
+       as direct children of .card. So do
+       .candles-row and .message-reveal.
+       That makes them true CSS siblings, so
+       the ~ selector works perfectly.
+    ══════════════════════════════════════ */
+      .candle-check {
+        display: none;
+      }
+
+      /* Blow out individual flames */
+      #c1:checked ~ .candles-row .candle-1 .flame {
+        opacity: 0 !important;
+        transform: scaleY(0) translateY(-8px) !important;
+        animation: none !important;
+      }
+      #c2:checked ~ .candles-row .candle-2 .flame {
+        opacity: 0 !important;
+        transform: scaleY(0) translateY(-8px) !important;
+        animation: none !important;
+      }
+      #c3:checked ~ .candles-row .candle-3 .flame {
+        opacity: 0 !important;
+        transform: scaleY(0) translateY(-8px) !important;
+        animation: none !important;
+      }
+
+      /* Prevent re-lighting (lock the label) */
+      #c1:checked ~ .candles-row .candle-1,
+      #c2:checked ~ .candles-row .candle-2,
+      #c3:checked ~ .candles-row .candle-3 {
+        pointer-events: none;
+        cursor: default;
+      }
+
+      /* Show message + gallery only when ALL 3 checked */
+      #c1:checked ~ #c2:checked ~ #c3:checked ~ .message-reveal {
+        opacity: 1 !important;
+        max-height: 1200px !important;
+        transform: translateY(0) !important;
+      }
+
+      /* ══════════════════════════════════════
+       CANDLES ROW
+    ══════════════════════════════════════ */
+      .candles-row {
+        display: flex;
+        gap: 28px;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .candle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .candle-stick {
+        width: 14px;
+        height: 54px;
+        border-radius: 6px 6px 4px 4px;
+        background: linear-gradient(180deg, #fff 0%, var(--lavender) 100%);
+        border: 1.5px solid rgba(180, 140, 220, 0.4);
+        position: relative;
+        box-shadow: 0 2px 8px var(--shadow);
+      }
+      .candle-stick::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 32%;
+        height: 4px;
+        background: var(--pink);
+        opacity: 0.7;
+        border-radius: 2px;
+      }
+
+      /* Flame */
+      .flame {
+        width: 16px;
+        height: 26px;
+        background: radial-gradient(
+          ellipse at 50% 80%,
+          #ffe066 30%,
+          #ffb347 60%,
+          #ff6b6b 90%
+        );
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        position: relative;
+        margin-bottom: -2px;
+        box-shadow: 0 0 12px 4px rgba(255, 180, 60, 0.5);
+        transform-origin: bottom center;
+        animation: flicker 0.75s ease-in-out infinite alternate;
+        transition:
+          opacity 0.45s ease,
+          transform 0.45s ease;
+      }
+      .flame::after {
+        content: "";
+        position: absolute;
+        bottom: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 6px;
+        height: 10px;
+        background: rgba(255, 255, 200, 0.85);
+        border-radius: 50%;
+      }
+
+      /* Hover preview */
+      .candle:hover .flame {
+        opacity: 0.1;
+        transform: scaleY(0.15) translateY(-6px);
+      }
+
+      /* ══════════════════════════════════════
+       CAKE
+    ══════════════════════════════════════ */
+      .cake {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .tier {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        box-shadow:
+          0 4px 18px var(--shadow),
+          inset 0 -3px 0 rgba(0, 0, 0, 0.05);
+      }
+      .tier::before {
+        content: "";
+        position: absolute;
+        top: -9px;
+        left: 0;
+        right: 0;
+        height: 13px;
+        background: white;
+        border-radius: 8px;
+        opacity: 0.75;
+      }
+      .tier::after {
+        content: "✿  ✿  ✿";
+        font-size: 0.6rem;
+        letter-spacing: 0.3em;
+        color: rgba(255, 255, 255, 0.9);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+      .tier-top {
+        width: 150px;
+        height: 54px;
+        background: linear-gradient(135deg, #fde8f0, #f9c6d0);
+        border-radius: 16px 16px 4px 4px;
+        border: 2px solid rgba(240, 160, 180, 0.45);
+      }
+      .tier-mid {
+        width: 200px;
+        height: 64px;
+        background: linear-gradient(135deg, #e8d8f8, #d9c6f2);
+        border: 2px solid rgba(180, 140, 220, 0.4);
+        margin-top: -4px;
+      }
+      .tier-bot {
+        width: 260px;
+        height: 74px;
+        background: linear-gradient(135deg, #d8ecff, #c6dff9);
+        border-radius: 4px 4px 16px 16px;
+        border: 2px solid rgba(140, 180, 230, 0.4);
+        margin-top: -4px;
+      }
+      .plate {
+        width: 290px;
+        height: 18px;
+        background: linear-gradient(180deg, #fff 0%, #f0e8f8 100%);
+        border-radius: 0 0 50% 50% / 0 0 100% 100%;
+        border: 2px solid rgba(200, 180, 230, 0.4);
+        margin-top: -3px;
+        box-shadow: 0 4px 16px var(--shadow);
+      }
+
+      .hint {
+        font-size: 0.78rem;
+        color: var(--deep-pink);
+        text-align: center;
+        margin-top: 14px;
+        opacity: 0.75;
+        letter-spacing: 0.04em;
+      }
+
+      /* ══════════════════════════════════════
+       MESSAGE REVEAL
+    ══════════════════════════════════════ */
+      .message-reveal {
+        opacity: 0;
+        max-height: 0;
+        transform: translateY(24px);
+        overflow: hidden;
+        transition:
+          opacity 0.9s ease 0.2s,
+          transform 0.9s ease 0.2s,
+          max-height 1.2s ease 0.1s;
+      }
+
+      .message-box {
+        margin-top: 28px;
+        background: linear-gradient(
+          135deg,
+          rgba(249, 198, 208, 0.28),
+          rgba(217, 198, 242, 0.28)
+        );
+        border-radius: 20px;
+        padding: 24px 26px;
+        border: 1.5px solid rgba(232, 130, 154, 0.22);
+        text-align: center;
+      }
+      .emoji-row {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+        display: block;
+        animation: bounce 1.2s ease infinite alternate;
+      }
+      .message-box h2 {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(1.4rem, 4vw, 1.9rem);
+        color: var(--deep-pink);
+        margin-bottom: 10px;
+      }
+      .message-box p {
+        font-size: 0.95rem;
+        line-height: 1.85;
+        color: var(--text);
+        font-weight: 300;
+      }
+
+      /* ══════════════════════════════════════
+       GALLERY
+    ══════════════════════════════════════ */
+      .gallery-section {
+        margin-top: 28px;
+      }
+      .gallery-section h3 {
+        font-family: "Dancing Script", cursive;
+        font-size: 1.3rem;
+        color: var(--deep-lav);
+        text-align: center;
+        margin-bottom: 14px;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .photo-frame {
+        border-radius: 16px;
+        overflow: hidden;
+        aspect-ratio: 1;
+        border: 3px solid white;
+        box-shadow: 0 4px 14px var(--shadow);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        position: relative;
+      }
+      .photo-frame:hover {
+        transform: scale(1.07) rotate(1.5deg);
+        box-shadow: 0 8px 24px var(--shadow);
+      }
+      .photo-frame:nth-child(even):hover {
+        transform: scale(1.07) rotate(-1.5deg);
+      }
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .photo-frame::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(249, 198, 208, 0.15),
+          rgba(198, 223, 249, 0.15)
+        );
+        pointer-events: none;
+      }
+
+      /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+      .footer {
+        margin-top: 44px;
+        font-size: 0.8rem;
+        color: var(--deep-pink);
+        opacity: 0.7;
+        animation: floatIn 1s ease 0.5s both;
+      }
+
+      /* ══════════════════════════════════════
+       KEYFRAMES
+    ══════════════════════════════════════ */
+      @keyframes flicker {
+        0% {
+          transform: scaleX(1) scaleY(1) rotate(-2deg);
+        }
+        100% {
+          transform: scaleX(0.88) scaleY(1.08) rotate(2deg);
+        }
+      }
+      @keyframes floatIn {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes bounce {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-6px);
+        }
+      }
+
+      /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+      @media (max-width: 420px) {
+        .card {
+          padding: 28px 18px 32px;
+        }
+        .tier-top {
+          width: 118px;
+        }
+        .tier-mid {
+          width: 162px;
+        }
+        .tier-bot {
+          width: 210px;
+        }
+        .plate {
+          width: 230px;
+        }
+        .candles-row {
+          gap: 18px;
+        }
+        .gallery {
+          gap: 7px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ✏️ Change heading and subheading text -->
+    <header class="header">
+      <h1>Happiest Birthday! 🎀</h1>
+      <p>Make a wish, then blow out every candle ✨</p>
+    </header>
+
+    <!--
+    ════════════════════════════════════════════
+    IMPORTANT STRUCTURE NOTE
+    The 3 checkboxes (#c1 #c2 #c3), the
+    .candles-row, and .message-reveal are ALL
+    direct children of .card.
+    This is what makes the CSS ~ sibling
+    selector work — they must share the same
+    parent element.
+    ════════════════════════════════════════════
+  -->
+    <main class="card">
+      <!-- Hidden checkbox inputs (checkbox hack) -->
+      <input type="checkbox" class="candle-check" id="c1" />
+      <input type="checkbox" class="candle-check" id="c2" />
+      <input type="checkbox" class="candle-check" id="c3" />
+
+      <!-- Candle labels — clicking toggles the checkboxes above -->
+      <div class="candles-row">
+        <label class="candle candle-1" for="c1" title="Blow me out!">
+          <div class="flame"></div>
+          <div class="candle-stick"></div>
+        </label>
+        <label class="candle candle-2" for="c2" title="Blow me out!">
+          <div class="flame"></div>
+          <div class="candle-stick"></div>
+        </label>
+        <label class="candle candle-3" for="c3" title="Blow me out!">
+          <div class="flame"></div>
+          <div class="candle-stick"></div>
+        </label>
+      </div>
+
+      <!-- Cake -->
+      <div class="cake">
+        <div class="tier tier-top"></div>
+        <div class="tier tier-mid"></div>
+        <div class="tier tier-bot"></div>
+      </div>
+      <div class="plate"></div>
+      <p class="hint">🕯️ Click each candle to blow it out!</p>
+
+      <!--
+      Message & gallery — hidden until all 3 candles blown out.
+      CSS selector: #c1:checked ~ #c2:checked ~ #c3:checked ~ .message-reveal
+    -->
+      <div class="message-reveal">
+        <div class="message-box">
+          <span class="emoji-row">🎉 🎂 💖 🎁 🌸</span>
+          <!-- ✏️ Change the celebration heading -->
+          <h2>Your wish is coming true!</h2>
+          <!-- ✏️ Change the birthday message -->
+          <p>
+            Wishing you a day as wonderful and radiant as you are. May this year
+            bring you endless laughter, beautiful surprises, and every dream
+            your heart holds close. You deserve all the magic in the world —
+            today and every single day. 💕 Love you ❤️😘
+          </p>
+        </div>
+
+        <div class="gallery-section">
+          <!-- ✏️ Change the gallery heading -->
+          <h3>Our little memories 📸</h3>
+          <div class="gallery">
+            <!-- ✏️ Replace each src with your own photo URL or local file path -->
+            <div class="photo-frame">
+              <img src="./rp4.jpeg" alt="Memory 1" />
+            </div>
+            <div class="photo-frame">
+              <img src="./rp5.jpeg" alt="Memory 2" />
+            </div>
+            <div class="photo-frame">
+              <img src="./rp6.jpeg" alt="Memory 3" />
+            </div>
+            <div class="photo-frame">
+              <img src="./rp2.jpeg" alt="Memory 4" />
+            </div>
+            <div class="photo-frame">
+              <img src="./rp7.jpeg" alt="Memory 5" />
+            </div>
+            <div class="photo-frame">
+              <img src="./rp9.jpeg" alt="Memory 6" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end .message-reveal -->
+    </main>
+
+    <!-- ✏️ Change footer text -->
+    <footer class="footer">Made with 💖 just for you</footer>
+  </body>
+</html>
